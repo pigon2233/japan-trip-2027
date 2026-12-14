@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>❄️ 冬日東京與雪國 8 人行｜2027/1/8 – 1/18</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <style>
+    :root {
+      --bg: #fdfbf7;
+      --bg-card: #ffffff;
+      --bg-soft: #f4f1ea;
+      --bg-hover: #efeae0;
+      --border: rgba(45, 42, 38, 0.1);
+      --text: #2d2a26;
+      --text-muted: #6b655e;
+      --primary: #e85d4a;
+      --primary-soft: #fff0ed;
+      --sky: #3b82f6;
+      --sky-soft: #eff6ff;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --mint: #059669;
+      --mint-soft: #ecfdf5;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --shadow: 0 10px 28px rgba(45, 42, 38, 0.07);
+      --radius: 20px;
+      --radius-sm: 12px;
+      --max-w: 1020px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111318;
+      --bg-card: #1a1d24;
+      --bg-soft: #222631;
+      --bg-hover: #2a2f3d;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --primary: #fb7185;
+      --primary-soft: rgba(251, 113, 133, 0.14);
+      --sky: #60a5fa;
+      --sky-soft: rgba(96, 165, 250, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --mint: #34d399;
+      --mint-soft: rgba(52, 211, 153, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 74px; }
+
+    body {
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .nav-links a:hover { background: var(--bg-soft); color: var(--text); }
+
+    .btn-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.15s;
+      text-decoration: none;
+    }
+    .btn-pill:hover { background: var(--bg-soft); transform: translateY(-1px); }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 22px 18px 80px;
+    }
+
+    /* Hero Banner */
+    .hero-card {
+      background: linear-gradient(135deg, #1e293b 0%, #2c3e50 55%, #3b526b 100%);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-card h1 {
+      font-size: clamp(1.65rem, 3.5vw, 2.3rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 14.5px;
+      margin-bottom: 16px;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-chip {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hero-art {
+      width: 100%;
+      max-width: 360px;
+      justify-self: center;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    /* Quick Glance Cards */
+    .glance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .glance-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .glance-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .glance-title { font-weight: 800; font-size: 14px; margin-bottom: 3px; }
+    .glance-text { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 34px 0 16px;
+    }
+
+    .sec-head h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Interactive Map Section */
+    .map-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .map-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .map-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .map-btn:hover { background: var(--bg-hover); color: var(--text); }
+    .map-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    #tripMap {
+      width: 100%;
+      height: 400px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      z-index: 1;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Visual Day Cards */
+    .day-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .day-pills a {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: 0.15s;
+    }
+
+    .day-pills a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .day-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .day-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .day-banner {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 18px;
+      padding: 18px;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-illus {
+      width: 160px;
+      height: 118px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .day-illus svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .day-header-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .day-num {
+      background: var(--primary);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .day-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .day-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .tag-warn { background: var(--amber-soft); color: var(--amber); }
+    .tag-hot { background: var(--primary-soft); color: var(--primary); }
+    .tag-ok { background: var(--mint-soft); color: var(--mint); }
+    .tag-info { background: var(--sky-soft); color: var(--sky); }
+
+    .day-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .day-summary {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .stops-row {
+      padding: 14px 18px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .stop-chip {
+      background: var(--bg-soft);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .stop-time {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stop-name {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .stop-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .day-actions {
+      padding: 0 18px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Collapsible Details */
+    details.note-drawer {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    details.note-drawer summary {
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.note-drawer summary::after {
+      content: "展開 ▾";
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    details.note-drawer[open] summary::after {
+      content: "收合 ▴";
+    }
+
+    .drawer-body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .mini-item {
+      background: var(--bg-soft);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    .mini-item strong { color: var(--text); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin: 10px 0;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-soft); color: var(--text); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    tr.subtotal td { background: var(--amber-soft); color: var(--text); font-weight: 800; }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .checklist li { border-bottom: 1px solid var(--border); }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .checklist label:hover { background: var(--bg-soft); }
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--mint);
+      flex-shrink: 0;
+    }
+    .checklist li.is-done span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    .todo-badge {
+      background: var(--mint-soft);
+      color: var(--mint);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 720px) {
+      .hero-card { grid-template-columns: 1fr; padding: 20px; }
+      .day-banner { grid-template-columns: 1fr; }
+      .day-illus { width: 100%; height: 150px; }
+      .nav-links { display: none; }
+      #tripMap { height: 320px; }
+    }
+
+    @media print {
+      .topbar, .map-filters, .day-pills, .day-actions { display: none !important; }
+      .day-card, .glance-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">❄️ 東京雪國 8 人行</div>
+      <nav class="nav-links" aria-label="導覽">
+        <a href="#overview">重點總覽</a>
+        <a href="#map-section">景點地圖</a>
+        <a href="#itinerary">圖文行程</a>
+        <a href="#practical">實用資訊</a>
+        <a href="#todo">行前清單</a>
+      </nav>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn-pill" id="themeToggle">🌙 深色</button>
+        <button type="button" class="btn-pill" onclick="window.print()">🖨️ 列印</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero-card" id="overview">
+      <div>
+        <div class="hero-badge">⛄ 2027 寒假親子雪國冒險</div>
+        <h1>冬日東京與雪國 8 人行</h1>
+        <p class="hero-sub">2027/1/8（五）– 1/18（一）· 11 天 10 夜<br>2 位大人 ＋ 6 位孩子一起出發！</p>
+        <div class="hero-chips">
+          <div class="hero-chip">✈️ 星宇 JX804 / JX805</div>
+          <div class="hero-chip">🏨 淺草 1 晚 ＋ 堀切民宿 9 晚</div>
+          <div class="hero-chip">🏔️ 白川鄉點燈 ＋ 富士山</div>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="白川鄉冬日雪景插圖">
+        <!-- Cute Kawaii Hero Winter Illustration -->
+        <svg viewBox="0 0 360 250" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="heroSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#172554"/>
+              <stop offset="65%" stop-color="#1e40af"/>
+              <stop offset="100%" stop-color="#60a5fa"/>
+            </linearGradient>
+          </defs>
+          <rect width="360" height="250" fill="url(#heroSky)"/>
+          <!-- Stars & Moon -->
+          <circle cx="54" cy="42" r="14" fill="#fef08a"/>
+          <circle cx="60" cy="39" r="12" fill="#172554"/>
+          <circle cx="120" cy="36" r="2.2" fill="#fff" opacity="0.8"/>
+          <circle cx="290" cy="44" r="2.5" fill="#fff" opacity="0.9"/>
+          <circle cx="235" cy="28" r="1.8" fill="#fff" opacity="0.7"/>
+          <!-- Mt Fuji in background -->
+          <polygon points="180,58 95,165 265,165" fill="#334155"/>
+          <polygon points="180,58 148,98 164,94 176,104 190,94 212,98" fill="#f8fafc"/>
+          <!-- Snow Ground -->
+          <path d="M0 175 Q90 155 180 172 T360 165 L360 250 L0 250 Z" fill="#f1f5f9"/>
+          <!-- Gassho House Left -->
+          <g transform="translate(36,125)">
+            <polygon points="44,0 0,58 88,58" fill="#e2e8f0"/>
+            <polygon points="44,8 8,55 80,55" fill="#78350f"/>
+            <rect x="30" y="34" width="28" height="20" rx="3" fill="#fde047"/>
+          </g>
+          <!-- Gassho House Right -->
+          <g transform="translate(226,118)">
+            <polygon points="50,0 0,66 100,66" fill="#f8fafc"/>
+            <polygon points="50,9 10,63 90,63" fill="#92400e"/>
+            <rect x="34" y="38" width="32" height="22" rx="3" fill="#fbbf24"/>
+          </g>
+          <!-- Cute Snowman in center -->
+          <g transform="translate(158,158)">
+            <circle cx="22" cy="42" r="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <circle cx="22" cy="18" r="13" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="13" y="2" width="18" height="7" rx="2" fill="#ef4444"/>
+            <rect x="10" y="7" width="24" height="3" rx="1.5" fill="#ef4444"/>
+            <circle cx="18" cy="17" r="1.8" fill="#1e293b"/>
+            <circle cx="26" cy="17" r="1.8" fill="#1e293b"/>
+            <polygon points="22,19 29,21 22,23" fill="#f97316"/>
+            <path d="M12 28 Q22 33 32 28" stroke="#ef4444" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- Falling Snow -->
+          <circle cx="40" cy="95" r="3" fill="#fff" opacity="0.85"/>
+          <circle cx="105" cy="120" r="2.5" fill="#fff" opacity="0.75"/>
+          <circle cx="150" cy="80" r="3" fill="#fff" opacity="0.9"/>
+          <circle cx="260" cy="88" r="2.5" fill="#fff" opacity="0.8"/>
+          <circle cx="320" cy="112" r="3.2" fill="#fff" opacity="0.85"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Quick Glance Cards -->
+    <section class="glance-grid" aria-label="出發前重點">
+      <div class="glance-card">
+        <div class="glance-icon" style="background:var(--primary-soft);">⚡</div>
+        <div>
+          <div class="glance-title">現在最急 3 件事</div>
+          <div class="glance-text">① 訂 <strong>1/10 哈利波特影城</strong><br>② 問 KKday <strong>1/11 點燈票</strong><br>③ <strong>1/2 搶 1/16 澀谷展望台</strong></div>
+        </div>
+      </div>
+
+      <div class="glance-card">
+        <div class="glance-icon" style="background:var(--sky-soft);">🌡️</div>
+        <div>
+          <div class="glance-title">1 月穿衣小提醒</div>
+          <div class="glance-text">東京 <strong>10°C / 1°C</strong>（一般冬裝）<br>白川鄉 <strong>3°C / -4°C</strong>（點燈夜 -10°C！要防水防滑靴＋手電筒）</div>
+        </div>
+      </div>
+
+      <div class="glance-card">
+        <div class="glance-icon" style="background:var(--amber-soft);">🎒</div>
+        <div>
+          <div class="glance-title">8 人行重要避雷</div>
+          <div class="glance-text"><strong>1/13 築地休市</strong>（建議與 1/14 對調）<br><strong>1/18 8 件大行李</strong>需預約成田人工櫃台寄放</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Map -->
+    <section id="map-section">
+      <div class="sec-head">
+        <h2>🗺️ 景點與路線互動地圖</h2>
+        <span style="font-size:13px;color:var(--text-muted);">點上方日期按鈕看當天路線，點地標可開 Google 地圖</span>
+      </div>
+
+      <div class="map-shell">
+        <div class="map-filters" id="mapFilters">
+          <button class="map-btn active" data-day="all">🌏 全部景點</button>
+          <button class="map-btn" data-day="tokyo">🗼 東京市區</button>
+          <button class="map-btn" data-day="d0108">1/8 抵達淺草</button>
+          <button class="map-btn" data-day="d0109">1/9 淺草晴空塔</button>
+          <button class="map-btn" data-day="d0110">1/10 哈利波特</button>
+          <button class="map-btn" data-day="d0111">1/11–12 白川鄉</button>
+          <button class="map-btn" data-day="d0113">1/13 築地台場</button>
+          <button class="map-btn" data-day="d0114">1/14 江之島鎌倉</button>
+          <button class="map-btn" data-day="d0115">1/15 富士山</button>
+          <button class="map-btn" data-day="d0116">1/16 原宿澀谷</button>
+          <button class="map-btn" data-day="d0117">1/17 上野銀座鐵塔</button>
+          <button class="map-btn" data-day="d0118">1/18 成田山回家</button>
+        </div>
+        <div id="tripMap"></div>
+        <div class="map-legend">
+          <span>🏠 住宿基地（淺草 APA / 堀切民宿）</span>
+          <span>🎡 必去景點</span>
+          <span>✈️ 機場</span>
+          <span>🏔️ 遠程巴士團（白川鄉 / 富士山 / 江之島）</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Daily Itinerary -->
+    <section id="itinerary">
+      <div class="sec-head">
+        <h2>🎨 每日可愛圖文行程</h2>
+        <span style="font-size:13px;color:var(--text-muted);">少字好讀版，點「看地圖」可直接定位</span>
+      </div>
+
+      <div class="day-pills" id="dayPills"></div>
+      <div class="day-grid" id="dayGrid"></div>
+    </section>
+
+    <!-- Practical Info (Collapsible Drawers so no wall of text!) -->
+    <section id="practical">
+      <div class="sec-head">
+        <h2>📋 實用資訊（點開看細節）</h2>
+      </div>
+
+      <details class="note-drawer" open>
+        <summary>⚠️ 10 項出發前必看提醒（價格查詢日 2026/12/15）</summary>
+        <div class="drawer-body mini-list">
+          <div class="mini-item"><strong>1/10 哈利波特影城要先訂：</strong>日期＋時段制，已開賣到 2027/3/31；改期 ¥1,500、不退款。大人 ¥6,600～、國高中 ¥5,500～、小學 ¥4,000～，逛約 3–4 小時。</div>
+          <div class="mini-item"><strong>1/11 白川鄉成人之日＋點燈第 1 場：</strong>點燈 17:30–19:30 需事先預約；14:00 後遊覽巴士禁入、15:45 展望台步道關閉。請向 KKday 確認是否為點燈團。</div>
+          <div class="mini-item"><strong>1/13 築地休市日：</strong>2027 年曆標 1/13 休市，1/14（四）開市，建議 1/13 與 1/14 對調。</div>
+          <div class="mini-item"><strong>1/13 台場獨角獸鋼彈立像已撤展：</strong>2026/8/31 結束展出；DiverCity 2F 現改展示「頭部」，7F 有鋼彈基地。</div>
+          <div class="mini-item"><strong>1/14 江之島車資調整：</strong>小田急周遊券 ¥1,640＋堀切⇄新宿 ¥460×2，每位大人約 ¥2,560（原表 ¥1,800–2,300）。</div>
+          <div class="mini-item"><strong>1/16 澀谷展望台 SHIBUYA SKY：</strong>大人票 1/2 開賣（15:00 前 ¥2,700、後 ¥3,400）；小學生 ¥1,200 僅限當天現場窗口買。屋頂禁帶包包、帽子、自拍棒。</div>
+          <div class="mini-item"><strong>1/17 喜三郎農場午餐：</strong>32 席不可訂位，11:00–16:00。建議 10:45 離開上野動物園、11:30 前到店，或先電洽 03-3943-3746。</div>
+          <div class="mini-item"><strong>1/17 銀座步行者天國：</strong>冬季週六日 12:00–17:00，排 14:00–16:00 逛再去東京鐵塔。</div>
+          <div class="mini-item"><strong>1/18 成田 T2 8 件大行李寄放：</strong>一般置物櫃塞不下！建議找人工櫃台：JAL ABC（T2 1F，¥1,000/件）或 3F 振興協會櫃台（¥700/件），8 件約 ¥5,600–9,600，出發前先電話確認。</div>
+          <div class="mini-item"><strong>1/9 退房後行李：</strong>淺草 APA 10:00 退房，先問堀切房東能否上午提前放行李。</div>
+        </div>
+      </details>
+
+      <details class="note-drawer">
+        <summary>🚆 交通與票券結論（不用買 JR Pass！）</summary>
+        <div class="drawer-body">
+          <p style="margin-bottom:10px;">這趟只搭山手線短程，白川鄉、富士山都是 KKday 巴士。去程搭 <strong>京成 Access 特急</strong>，1/14 買 <strong>小田急江之島·鎌倉周遊券</strong>（紙本券），其餘刷 Suica / Welcome Suica（建議每人儲值 ¥10,000）。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>1/8 成田 T2 → 淺草</th><th>每位大人</th><th>8 人合計</th></tr></thead>
+              <tbody>
+                <tr><td>Access 特急（推薦，約 50 分直達）</td><td>¥1,290</td><td>¥10,320</td></tr>
+                <tr><td>Skyliner 到上野再轉車</td><td>¥2,470</td><td>¥19,760</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>1/14 江之島·鎌倉（每位大人）</th><th>來回車資</th></tr></thead>
+              <tbody>
+                <tr><td>小田急周遊券 ¥1,640 + 堀切⇄新宿 ¥460×2</td><td>¥2,560</td></tr>
+                <tr><td>JR 到鎌倉 + 江之電一日券 ¥800（估）</td><td>約 ¥3,280</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="note-drawer">
+        <summary>💴 8 人預算總表（已列項目約 ¥15.6 萬 – 20.8 萬）</summary>
+        <div class="drawer-body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>項目</th><th>合計（8 人）</th><th>說明</th></tr></thead>
+              <tbody>
+                <tr><td>1/8 成田→淺草</td><td>¥10,320</td><td>Access 特急 ¥1,290，全大人計</td></tr>
+                <tr><td>電車（除 1/8、1/14）</td><td>¥56,880–69,200</td><td>每人 ¥7,110–8,650</td></tr>
+                <tr><td>1/14 江之島</td><td>¥20,480</td><td>周遊券＋堀切往返，每人 ¥2,560</td></tr>
+                <tr><td>哈利波特影城</td><td>¥37,200–50,600</td><td>2 大人＋6 孩子（依年齡與日期浮動）</td></tr>
+                <tr><td>澀谷展望台</td><td>¥14,000–27,200</td><td>孩子 ¥1,200 / 大人 ¥3,400</td></tr>
+                <tr><td>上野動物園</td><td>¥1,200–4,800</td><td>大人 ¥600、國中 ¥200、小學免費</td></tr>
+                <tr><td>喜三郎農場午餐</td><td>¥10,240–15,840</td><td>每人 ¥1,280–1,980</td></tr>
+                <tr><td>1/18 行李寄放</td><td>¥5,600–9,600</td><td>8 件估，每件 ¥700–1,200</td></tr>
+                <tr class="subtotal"><td>已列項目小計</td><td>¥155,920–208,040</td><td>不含機票、住宿、KKday、和服、餐費、網卡、保險</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- To-Do Checklist -->
+    <section id="todo">
+      <div class="sec-head">
+        <h2>✅ 行前準備清單</h2>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="todo-badge" id="todoProgress">2 / 14 已完成</span>
+          <button type="button" class="btn-pill" id="resetTodo">重設</button>
+        </div>
+      </div>
+
+      <ul class="checklist" id="todoList">
+        <li><label><input type="checkbox" data-id="t1" checked /><span>✈️ 星宇機票 JX804／JX805</span></label></li>
+        <li><label><input type="checkbox" data-id="t2" checked /><span>🚌 KKday 白川鄉二日、富士山一日（訂單細節待確認）</span></label></li>
+        <li><label><input type="checkbox" data-id="t3" /><span>🪄 1/10 哈利波特影城時段票（最優先！）</span></label></li>
+        <li><label><input type="checkbox" data-id="t4" /><span>🏮 KKday 1/11 白川鄉：集合時間地點、是否含點燈入場</span></label></li>
+        <li><label><input type="checkbox" data-id="t5" /><span>🗻 KKday 1/15 富士山：集合時間地點</span></label></li>
+        <li><label><input type="checkbox" data-id="t6" /><span>👘 1/9 淺草和服租借預約</span></label></li>
+        <li><label><input type="checkbox" data-id="t7" /><span>🌇 1/16 澀谷展望台大人票（1/2 起開賣）</span></label></li>
+        <li><label><input type="checkbox" data-id="t8" /><span>🧳 1/18 成田 T2 8 件行李寄放方式確認</span></label></li>
+        <li><label><input type="checkbox" data-id="t9" /><span>📱 Visit Japan Web（8 人各一組 QR）</span></label></li>
+        <li><label><input type="checkbox" data-id="t10" /><span>🐧 Suica（手機或 Welcome Suica 實體卡）</span></label></li>
+        <li><label><input type="checkbox" data-id="t11" /><span>📶 eSIM／網卡</span></label></li>
+        <li><label><input type="checkbox" data-id="t12" /><span>💴 換日圓現金</span></label></li>
+        <li><label><input type="checkbox" data-id="t13" /><span>🛡️ 旅平險</span></label></li>
+        <li><label><input type="checkbox" data-id="t14" /><span>🏠 問堀切民宿：幾點能進、能不能提早放行李</span></label></li>
+      </ul>
+    </section>
+
+    <footer>
+      <div>狀態截至 2026/12/15 · 行程資料來源：Grok Bot 整理｜地圖圖資：© OpenStreetMap contributors</div>
+    </footer>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    // 1. Cute Kawaii SVG Illustrations for every day
+    const SVG_ART = {
+      plane: `<svg viewBox="0 0 160 118" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="118" fill="#dbeafe"/>
+        <circle cx="30" cy="26" r="14" fill="#fde047"/>
+        <path d="M18 85 Q40 70 65 82 T120 78 T155 86 L160 118 L0 118 Z" fill="#fff" opacity="0.85"/>
+        <g transform="translate(36,34) rotate(-8)">
+          <path d="M10 22 L68 12 Q88 10 92 18 Q88 26 68 28 L12 30 Z" fill="#fff" stroke="#334155" stroke-width="2"/>
+          <path d="M40 16 L24 2 L36 2 L54 15 Z" fill="#3b82f6"/>
+          <path d="M42 28 L28 42 L38 42 L56 28 Z" fill="#3b82f6"/>
+          <path d="M8 22 L2 10 L12 10 L18 22 Z" fill="#ef4444"/>
+          <circle cx="62" cy="19" r="2.2" fill="#38bdf8"/>
+          <circle cx="52" cy="20" r="2.2" fill="#38bdf8"/>
+          <circle cx="42" cy="21" r="2.2" fill="#38bdf8"/>
+        </g>
+        <text x="16" y="106" font-size="11" font-weight="700" fill="#1e3a8a">TPE ✈️ NRT</text>
+      </svg>`,
+
+      kimono: `<svg viewBox="0 0 160 118" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="118" fill="#ffe4e6"/>
+        <!-- Skytree -->
+        <polygon points="122,12 114,98 130,98" fill="#94a3b8"/>
+        <rect x="115" y="42" width="14" height="5" rx="2" fill="#38bdf8"/>
+        <rect x="112" y="64" width="20" height="6" rx="2" fill="#38bdf8"/>
+        <!-- Kaminarimon Lantern -->
+        <rect x="28" y="24" width="38" height="52" rx="16" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
+        <rect x="36" y="18" width="22" height="7" rx="2" fill="#1e293b"/>
+        <rect x="36" y="75" width="22" height="7" rx="2" fill="#1e293b"/>
+        <text x="47" y="48" text-anchor="middle" font-size="13" font-weight="800" fill="#fef08a">雷</text>
+        <text x="47" y="63" text-anchor="middle" font-size="13" font-weight="800" fill="#fef08a">門</text>
+        <!-- Cute Sakura -->
+        <circle cx="88" cy="34" r="7" fill="#f9a8d4"/>
+        <circle cx="94" cy="40" r="5" fill="#fbcfe8"/>
+        <rect x="0" y="96" width="160" height="22" fill="#fda4af" opacity="0.5"/>
+      </svg>`,
+
+      magic: `<svg viewBox="0 0 160 118" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="118" fill="#312e81"/>
+        <circle cx="28" cy="24" r="2" fill="#fde047"/>
+        <circle cx="136" cy="30" r="2.5" fill="#fde047"/>
+        <circle cx="122" cy="18" r="1.5" fill="#fff"/>
+        <!-- Wizard Hat -->
+        <path d="M52 72 L76 22 L98 72 Z" fill="#4c1d95" stroke="#c4b5fd" stroke-width="2"/>
+        <ellipse cx="75" cy="74" rx="34" ry="8" fill="#5b21b6" stroke="#c4b5fd" stroke-width="2"/>
+        <path d="M62 56 L89 56" stroke="#fbbf24" stroke-width="4"/>
+        <!-- Magic Wand & Sparkles -->
+        <line x1="94" y1="98" x2="132" y2="54" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="136,42 139,49 146,50 140,55 142,62 136,58 130,62 132,55 126,50 133,49" fill="#fde047"/>
+        <!-- Glasses -->
+        <circle cx="42" cy="95" r="9" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+        <circle cx="64" cy="95" r="9" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+        <line x1="51" y1="95" x2="55" y2="95" stroke="#fbbf24" stroke-width="2.5"/>
+      </svg>`,
+
+      shirakawa: `<svg viewBox="0 0 160 118" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="118" fill="#1e293b"/>
+        <path d="M0 86 Q45 76 90 86 T160 82 L160 118 L0 118 Z" fill="#f8fafc"/>
+        <g transform="translate(24,42)">
+          <polygon points="32,0 0,48 64,48" fill="#e2e8f0"/>
+          <polygon points="32,7 7,45 57,45" fill="#78350f"/>
+          <rect x="22" y="28" width="20" height="14" rx="2" fill="#fbbf24"/>
+        </g>
+        <g transform="translate(86,52)">
+          <polygon points="26,0 0,38 52,38" fill="#f1f5f9"/>
+          <polygon points="26,6 6,35 46,35" fill="#92400e"/>
+          <rect x="18" y="22" width="16" height="11" rx="2" fill="#fde047"/>
+        </g>
+        <circle cx="28" cy="22" r="2.5" fill="#fff"/>
+        <circle cx="72" cy="18" r="2" fill="#fff"/>
+        <circle cx="132" cy="26" r="2.5" fill="#fff"/>
+        <circle cx="144" cy="48" r="2" fill="#fff"/>
+      </svg>`,
+
+      odaiba: `<svg viewBox="0 0 160 118" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="118" fill="#e0f2fe"/>
+        <!-- Sushi -->
+        <g transform="translate(22,64)">
+          <ellipse cx="26" cy="22" rx="22" ry="10" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <path d="M6 18 Q26 4 46 18 Q44 26 26 26 Q8 26 6 18 Z" fill="#fb7185"/>
+          <line x1="16" y1="12" x2="22" y2="22" stroke="#ffe4e6" stroke-width="2"/>
+          <line x1="28" y1="10" x2="34" y2="21" stroke="#ffe4e6" stroke-width="2"/>
+        </g>
+        <!-- Cute Robot / Gundam Head -->
+        <g transform="translate(88,24)">
+          <rect x="10" y="20" width="38" height="34" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+          <polygon points="29,20 12,4 24,18" fill="#facc15"/>
+          <polygon points="29,20 46,4 34,18" fill="#facc15"/>
+          <rect x="17" y="31" width="9" height="5" rx="1.5" fill="#38bdf8"/>
+          <rect x="32" y="31" width="9" height="5" rx="1.5" fill="#38bdf8"/>
+          <rect x="24" y="42" width="10" height="5" rx="2" fill="#ef4444"/>
+        </g>
+        <!-- Rainbow Bridge wave -->
+        <path d="M0 98 Q80 86 160 98 L160 118 L0 118 Z" fill="#38bdf8" opacity="0.5"/>
+      </svg>`,
+
+      enoshima: `<svg viewBox="0 0 160 118" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="118" fill="#bae6fd"/>
+        <path d="M0 84 Q80 76 160 84 L160 118 L0 118 Z" fill="#0284c7"/>
+        <!-- Enoden Green Train -->
+        <g transform="translate(22,42)">
+          <rect x="0" y="8" width="92" height="38" rx="8" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+          <rect x="0" y="28" width="92" height="8" fill="#facc15"/>
+          <rect x="10" y="14" width="16" height="11" rx="2" fill="#e0f2fe"/>
+          <rect x="32" y="14" width="16" height="11" rx="2" fill="#e0f2fe"/>
+          <rect x="54" y="14" width="16" height="11" rx="2" fill="#e0f2fe"/>
+          <circle cx="80" cy="20" r="4" fill="#fef08a"/>
+          <circle cx="20" cy="48" r="5" fill="#1e293b"/>
+          <circle cx="72" cy="48" r="5" fill="#1e293b"/>
+        </g>
+        <!-- Lighthouse -->
+        <rect x="128" y="24" width="12" height="58" rx="3" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+        <polygon points="124,24 144,24 134,12" fill="#ef4444"/>
+      </svg>`,
+
+      fuji: `<svg viewBox="0 0 160 118" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="118" fill="#ffedd5"/>
+        <circle cx="128" cy="28" r="14" fill="#fb7185" opacity="0.85"/>
+        <!-- Mt Fuji -->
+        <polygon points="80,22 20,96 140,96" fill="#2563eb"/>
+        <polygon points="80,22 57,51 69,47 80,55 91,47 103,51" fill="#ffffff"/>
+        <!-- Lake Kawaguchiko -->
+        <rect x="0" y="94" width="160" height="24" fill="#60a5fa"/>
+        <!-- Cute Pagoda hint -->
+        <rect x="18" y="54" width="14" height="40" fill="#dc2626"/>
+        <polygon points="12,56 38,56 25,46" fill="#1e293b"/>
+        <polygon points="14,70 36,70 25,62" fill="#1e293b"/>
+      </svg>`,
+
+      shibuya: `<svg viewBox="0 0 160 118" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="118" fill="#fef3c7"/>
+        <!-- Meiji Torii -->
+        <g transform="translate(18,32)">
+          <rect x="10" y="14" width="7" height="56" fill="#92400e"/>
+          <rect x="43" y="14" width="7" height="56" fill="#92400e"/>
+          <rect x="2" y="10" width="56" height="7" rx="2" fill="#78350f"/>
+          <rect x="6" y="24" width="48" height="5" fill="#78350f"/>
+        </g>
+        <!-- Shibuya Sky Sunset -->
+        <g transform="translate(90,20)">
+          <rect x="4" y="14" width="48" height="72" rx="6" fill="#334155"/>
+          <rect x="8" y="18" width="40" height="64" rx="4" fill="#fb923c" opacity="0.85"/>
+          <circle cx="28" cy="40" r="10" fill="#fde047"/>
+        </g>
+        <rect x="0" y="98" width="160" height="20" fill="#fde68a"/>
+      </svg>`,
+
+      panda: `<svg viewBox="0 0 160 118" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="118" fill="#dcfce7"/>
+        <!-- Cute Panda -->
+        <g transform="translate(22,28)">
+          <circle cx="14" cy="14" r="9" fill="#1e293b"/>
+          <circle cx="46" cy="14" r="9" fill="#1e293b"/>
+          <circle cx="30" cy="34" r="22" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+          <ellipse cx="22" cy="32" rx="5.5" ry="7" transform="rotate(-15 22 32)" fill="#1e293b"/>
+          <ellipse cx="38" cy="32" rx="5.5" ry="7" transform="rotate(15 38 32)" fill="#1e293b"/>
+          <circle cx="23" cy="31" r="2" fill="#fff"/>
+          <circle cx="37" cy="31" r="2" fill="#fff"/>
+          <ellipse cx="30" cy="39" rx="3.5" ry="2.2" fill="#1e293b"/>
+          <circle cx="17" cy="41" r="3.5" fill="#fda4af" opacity="0.7"/>
+          <circle cx="43" cy="41" r="3.5" fill="#fda4af" opacity="0.7"/>
+        </g>
+        <!-- Tokyo Tower -->
+        <g transform="translate(104,14)">
+          <polygon points="22,0 6,88 38,88" fill="#ef4444"/>
+          <rect x="14" y="34" width="16" height="7" fill="#fff"/>
+          <rect x="10" y="58" width="24" height="7" fill="#fff"/>
+        </g>
+      </svg>`,
+
+      narita: `<svg viewBox="0 0 160 118" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="118" fill="#fef9c3"/>
+        <!-- Unagi Bowl -->
+        <g transform="translate(20,52)">
+          <path d="M4 16 Q32 48 60 16 Z" fill="#1e293b"/>
+          <ellipse cx="32" cy="16" rx="28" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <rect x="14" y="10" width="36" height="10" rx="4" fill="#92400e"/>
+          <line x1="22" y1="10" x2="22" y2="20" stroke="#451a03" stroke-width="2"/>
+          <line x1="34" y1="10" x2="34" y2="20" stroke="#451a03" stroke-width="2"/>
+        </g>
+        <!-- Suitcase -->
+        <g transform="translate(98,28)">
+          <rect x="14" y="0" width="16" height="12" rx="3" fill="none" stroke="#475569" stroke-width="2.5"/>
+          <rect x="4" y="12" width="36" height="48" rx="6" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+          <line x1="14" y1="18" x2="14" y2="54" stroke="#0284c7" stroke-width="2"/>
+          <line x1="30" y1="18" x2="30" y2="54" stroke="#0284c7" stroke-width="2"/>
+          <circle cx="11" cy="63" r="3.5" fill="#1e293b"/>
+          <circle cx="33" cy="63" r="3.5" fill="#1e293b"/>
+        </g>
+      </svg>`
+    };
+
+    // 2. Day-by-Day Visual Cards Data
+    const DAYS = [
+      {
+        id: "d0108", dayLabel: "Day 1", date: "1/8（五）",
+        title: "台灣出發 → 飛往東京淺草",
+        tag: { text: "入住淺草 APA", cls: "tag-info" },
+        art: "plane",
+        summary: "早上高鐵到桃園，下午搭星宇 JX804 飛抵成田 T2，直搭京成 Access 特急到淺草睡一晚。",
+        stops: [
+          { time: "10:36 – 11:18", name: "🚄 高鐵 → 桃園 T1", note: "報到準備登機" },
+          { time: "15:00 – 19:00", name: "✈️ 星宇 JX804 → 成田 T2", note: "入境領行李約 60–90 分" },
+          { time: "約 20:30", name: "🚆 Access 特急 → 淺草", note: "約 50 分直達不用轉車（¥1,290）" },
+          { time: "約 21:30", name: "🏨 淺草 APA 入住", note: "便利商店買宵夜、看雷門夜景" }
+        ]
+      },
+      {
+        id: "d0109", dayLabel: "Day 2", date: "1/9（六）",
+        title: "淺草穿和服 ＋ 晴空塔",
+        tag: { text: "要先問房東放行李", cls: "tag-warn" },
+        art: "kimono",
+        summary: "退房先把大行李搬去堀切民宿，再回淺草換和服拍照、逛晴空塔。",
+        stops: [
+          { time: "10:00 前", name: "🧳 退房 → 堀切民宿", note: "約 35–40 分（青砥轉乘）" },
+          { time: "上午", name: "👘 淺草換和服", note: "仲見世通、雷門、今戶神社" },
+          { time: "下午", name: "🗼 隅田川畔 → 晴空塔", note: "押上一帶散步拍照" },
+          { time: "傍晚", name: "🏠 押上 → 回堀切民宿", note: "京成押上線轉乘約 25 分" }
+        ]
+      },
+      {
+        id: "d0110", dayLabel: "Day 3", date: "1/10（日）",
+        title: "哈利波特影城 ＋ 新宿逛街",
+        tag: { text: "最優先先訂票！", cls: "tag-hot" },
+        art: "magic",
+        summary: "魔法迷最期待的一天！挑 11:00 前後入場，逛完 3–4 小時再搭大江戶線去新宿。",
+        stops: [
+          { time: "約 9:30", name: "🚆 堀切 → 豐島園站", note: "約 1 小時 10 分，出站走 2 分" },
+          { time: "11:00 前後", name: "🪄 東京哈利波特影城", note: "冬季限定到 1/11！大廳提前 1 hr 開" },
+          { time: "約 15:30", name: "🚇 豐島園 → 新宿", note: "都營大江戶線直達約 20 分" },
+          { time: "傍晚", name: "🌃 回憶橫丁・歌舞伎町塔", note: "天黑後早點帶孩子回民宿" }
+        ]
+      },
+      {
+        id: "d0111", dayLabel: "Day 4–5", date: "1/11–1/12（一二）",
+        title: "KKday 白川鄉合掌村 ＋ 飛驒高山",
+        tag: { text: "1/11 點燈日限流", cls: "tag-hot" },
+        art: "shirakawa",
+        summary: "前進雪國合掌村！1/11 遇上成人之日＋第 1 場點燈，第二天逛飛驒高山老街後回東京。",
+        stops: [
+          { time: "1/11 一早", name: "🚌 新宿 / 東京車站集合", note: "依 KKday 憑證時間地點" },
+          { time: "1/11 日間", name: "❄️ 白川鄉合掌村（含晚餐）", note: "穿防水防滑靴、帶手電筒" },
+          { time: "1/12 二", name: "🏮 飛驒高山老街（含早午）", note: "一般日可正常逛老街" },
+          { time: "傍晚回程", name: "🏠 解散點 → 回堀切", note: "新宿回堀切約 42 分" }
+        ]
+      },
+      {
+        id: "d0113", dayLabel: "Day 6", date: "1/13（三）",
+        title: "築地市場 ＋ 台場海濱公園",
+        tag: { text: "築地休市建議對調", cls: "tag-warn" },
+        art: "odaiba",
+        summary: "上午去築地吃美食（注意這天市場休市，建議與 1/14 對調），下午坐百合海鷗號看台場。",
+        stops: [
+          { time: "上午", name: "🍣 築地場外市場", note: "1/13 休市部分店家照開" },
+          { time: "中午", name: "🚝 百合海鷗號 → 台場", note: "自由女神像、彩虹大橋" },
+          { time: "下午", name: "🤖 DiverCity 鋼彈基地", note: "2F 展示鋼彈頭部、7F 鋼彈基地" },
+          { time: "傍晚", name: "🌉 看台場夜景 → 回堀切", note: "新橋回堀切約 1 小時" }
+        ]
+      },
+      {
+        id: "d0114", dayLabel: "Day 7", date: "1/14（四）",
+        title: "江之島・鎌倉灌籃高手平交道",
+        tag: { text: "買小田急周遊券", cls: "tag-ok" },
+        art: "enoshima",
+        summary: "在新宿買紙本江之島·鎌倉周遊券（大人 ¥1,640 / 孩子 ¥430），搭江之電海線玩一整天。",
+        stops: [
+          { time: "約 8:30", name: "🎫 新宿買周遊券", note: "小田急旅遊服務中心買紙本券" },
+          { time: "約 10:00", name: "🏝️ 片瀨江之島", note: "江島神社、章魚仙貝、海蠟燭燈塔" },
+          { time: "下午", name: "🚃 江之電 → 鎌倉高校前", note: "周遊券可無限次搭江之電" },
+          { time: "約 17:00", name: "🚆 小田急回新宿 → 堀切", note: "周遊券含往返車資" }
+        ]
+      },
+      {
+        id: "d0115", dayLabel: "Day 8", date: "1/15（五）",
+        title: "KKday 富士山一日遊",
+        tag: { text: "山區超冷多穿點", cls: "tag-info" },
+        art: "fuji",
+        summary: "一次收集富士山經典明信片景點：新倉山淺間公園、河口湖大石公園、忍野八海。",
+        stops: [
+          { time: "早上集合", name: "🚌 新宿 / 東京車站集合", note: "依 KKday 憑證時間地點" },
+          { time: "日間景點", name: "🗻 淺間公園・大石公園・忍野八海", note: "務必多層穿搭＋手套毛帽" },
+          { time: "回程", name: "🏠 解散點 → 回堀切", note: "新宿回堀切約 42 分" }
+        ]
+      },
+      {
+        id: "d0116", dayLabel: "Day 9", date: "1/16（六）",
+        title: "明治神宮・原宿竹下通・SHIBUYA SKY",
+        tag: { text: "1/2 搶大人票", cls: "tag-hot" },
+        art: "shibuya",
+        summary: "上午參拜明治神宮、逛竹下通與表參道；下午 15:30 上澀谷展望台看東京夕陽！",
+        stops: [
+          { time: "上午", name: "⛩️ 明治神宮 → 竹下通", note: "週六人潮多，隨身包包輕便" },
+          { time: "下午", name: "🛍️ 表參道 → 澀谷十字路口", note: "原宿搭山手線 1 站即達" },
+          { time: "約 15:30", name: "🌇 SHIBUYA SKY 展望台", note: "1 月日落約 16:50；屋頂禁帶包包帽子" },
+          { time: "約 18:30", name: "🏠 澀谷 → 回堀切", note: "約 45 分" }
+        ]
+      },
+      {
+        id: "d0117", dayLabel: "Day 10", date: "1/17（日）",
+        title: "上野動物園・親子丼・銀座・東京鐵塔",
+        tag: { text: "東京最後整晚", cls: "tag-ok" },
+        art: "panda",
+        summary: "9:30 開園就衝上野動物園，接著去千石吃喜三郎農場親子丼，下午逛銀座步行者天國與東京鐵塔。",
+        stops: [
+          { time: "9:30", name: "🐼 上野動物園", note: "小學生以下免費！10:45 離開" },
+          { time: "約 11:30", name: "🍚 喜三郎農場午餐", note: "千石站走 2 分；不接受訂位早點去" },
+          { time: "14:00–16:00", name: "🚶 銀座步行者天國", note: "週日 12:00–17:00 封街超好逛" },
+          { time: "約 16:30", name: "🗼 東京鐵塔看夜景", note: "赤羽橋站一帶拍鐵塔夜景" }
+        ]
+      },
+      {
+        id: "d0118", dayLabel: "Day 11", date: "1/18（一）",
+        title: "寄放行李 → 成田山新勝寺 → 回家",
+        tag: { text: "先確認 8 件行李寄放", cls: "tag-warn" },
+        art: "narita",
+        summary: "退房先去成田 T2 人工櫃台寄放 8 件行李，輕裝搭電車去成田山新勝寺吃鰻魚飯，晚上搭 JX805 回台灣。",
+        stops: [
+          { time: "約 9:30", name: "🚆 堀切退房 → 成田 T2", note: "Access 特急約 1 hr 04 分" },
+          { time: "約 10:45", name: "🧳 T2 人工櫃台寄行李", note: "JAL ABC 或 3F 振興協會櫃台" },
+          { time: "約 11:15", name: "🏮 成田山新勝寺・鰻魚飯", note: "搭京成約 10 分，空檔 4 小時" },
+          { time: "20:10 – 23:20", name: "✈️ 星宇 JX805 回桃園 T1", note: "約 17:00 前回 T2 3F Q 櫃台報到" }
+        ]
+      }
+    ];
+
+    // 3. Map Locations & Coordinates
+    const PLACES = [
+      { id: "nrt", name: "✈️ 成田機場 T2", desc: "JX804 抵達 / JX805 回程 / 行李寄放", lat: 35.7730, lng: 140.3880, type: "airport", days: ["d0108", "d0118"] },
+      { id: "apa", name: "🏨 淺草 APA Hotel", desc: "1/8 住宿（1 晚）", lat: 35.7090, lng: 139.7945, type: "home", days: ["d0108", "d0109"] },
+      { id: "horikiri", name: "🏠 堀切民宿（葛飾區堀切 1-13-13）", desc: "1/9–1/18 大本營（堀切菖蒲園站）", lat: 35.7475, lng: 139.8260, type: "home", days: ["tokyo", "d0109", "d0110", "d0111", "d0113", "d0114", "d0115", "d0116", "d0117", "d0118"] },
+      { id: "sensoji", name: "🏮 淺草雷門・仲見世通", desc: "1/9 穿和服拍照", lat: 35.7118, lng: 139.7964, type: "spot", days: ["tokyo", "d0108", "d0109"] },
+      { id: "skytree", name: "🗼 東京晴空塔", desc: "1/9 下午押上散步", lat: 35.7101, lng: 139.8107, type: "spot", days: ["tokyo", "d0109"] },
+      { id: "hp", name: "🪄 東京哈利波特影城（豐島園）", desc: "1/10 重頭戲（需先訂時段票）", lat: 35.7435, lng: 139.6458, type: "spot", days: ["tokyo", "d0110"] },
+      { id: "shinjuku", name: "🌃 新宿（回憶橫丁 / 小田急中心）", desc: "1/10 逛街 / KKday 集合點 / 1/14 買周遊券", lat: 35.6909, lng: 139.7003, type: "spot", days: ["tokyo", "d0110", "d0111", "d0114", "d0115"] },
+      { id: "shirakawa", name: "❄️ 白川鄉合掌村", desc: "1/11 KKday 點燈二日團", lat: 36.2578, lng: 136.9062, type: "trip", days: ["d0111"] },
+      { id: "takayama", name: "🏮 飛驒高山老街", desc: "1/12 白川鄉二日團第二天", lat: 36.1429, lng: 137.2597, type: "trip", days: ["d0111"] },
+      { id: "tsukiji", name: "🍣 築地場外市場", desc: "1/13 休市日（建議與 1/14 對調）", lat: 35.6655, lng: 139.7707, type: "spot", days: ["tokyo", "d0113"] },
+      { id: "odaiba", name: "🤖 台場海濱公園・DiverCity", desc: "1/13 看鋼彈頭部 & 鋼彈基地", lat: 35.6251, lng: 139.7755, type: "spot", days: ["tokyo", "d0113"] },
+      { id: "enoshima", name: "🏝️ 片瀨江之島", desc: "1/14 江島神社・海蠟燭展望台", lat: 35.3000, lng: 139.4803, type: "trip", days: ["d0114"] },
+      { id: "kamakura", name: "🚃 鎌倉高校前平交道", desc: "1/14 搭江之電必拍", lat: 35.3067, lng: 139.5005, type: "trip", days: ["d0114"] },
+      { id: "fuji", name: "🗻 河口湖・新倉山淺間公園", desc: "1/15 KKday 富士山一日遊", lat: 35.5011, lng: 138.8012, type: "trip", days: ["d0115"] },
+      { id: "meiji", name: "⛩️ 明治神宮・竹下通", desc: "1/16 上午參拜逛街", lat: 35.6764, lng: 139.6993, type: "spot", days: ["tokyo", "d0116"] },
+      { id: "shibuya", name: "🌇 SHIBUYA SKY 澀谷展望台", desc: "1/16 15:30 看日落（大人票 1/2 開賣）", lat: 35.6584, lng: 139.7022, type: "spot", days: ["tokyo", "d0116"] },
+      { id: "ueno", name: "🐼 上野動物園", desc: "1/17 9:30 開園進場", lat: 35.7165, lng: 139.7713, type: "spot", days: ["tokyo", "d0117"] },
+      { id: "kisaburo", name: "🍚 喜三郎農場（千石）", desc: "1/17 11:30 吃親子丼 / TKG", lat: 35.7279, lng: 139.7448, type: "spot", days: ["tokyo", "d0117"] },
+      { id: "ginza", name: "🚶 銀座步行者天國", desc: "1/17 14:00–16:00 逛街", lat: 35.6717, lng: 139.7650, type: "spot", days: ["tokyo", "d0117"] },
+      { id: "tokyotower", name: "🗼 東京鐵塔（赤羽橋）", desc: "1/17 16:30 看夜景", lat: 35.6586, lng: 139.7454, type: "spot", days: ["tokyo", "d0117"] },
+      { id: "naritasan", name: "🏮 成田山新勝寺", desc: "1/18 回程前逛表參道吃鰻魚飯", lat: 35.7860, lng: 140.3183, type: "spot", days: ["d0118"] }
+    ];
+
+    // Render Day Pills & Day Cards
+    const pillsEl = document.getElementById("dayPills");
+    const gridEl = document.getElementById("dayGrid");
+
+    DAYS.forEach((d) => {
+      const a = document.createElement("a");
+      a.href = `#${d.id}`;
+      a.textContent = `${d.date.split("（")[0]} ${d.title.split("＋")[0].split("・")[0].slice(0, 7)}`;
+      pillsEl.appendChild(a);
+
+      const card = document.createElement("article");
+      card.className = "day-card";
+      card.id = d.id;
+      card.innerHTML = `
+        <div class="day-banner">
+          <div class="day-illus">${SVG_ART[d.art]}</div>
+          <div>
+            <div class="day-header-top">
+              <span class="day-num">${d.dayLabel}</span>
+              <span class="day-date">${d.date}</span>
+              <span class="day-tag ${d.tag.cls}">${d.tag.text}</span>
+            </div>
+            <div class="day-title">${d.title}</div>
+            <p class="day-summary">${d.summary}</p>
+          </div>
+        </div>
+        <div class="stops-row">
+          ${d.stops.map((s) => `
+            <div class="stop-chip">
+              <div class="stop-time">${s.time}</div>
+              <div class="stop-name">${s.name}</div>
+              <div class="stop-note">${s.note}</div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="day-actions">
+          <button type="button" class="btn-pill" onclick="focusMapDay('${d.id}')">🗺️ 在地圖上看這天路線</button>
+        </div>
+      `;
+      gridEl.appendChild(card);
+    });
+
+    // Initialize Leaflet Map
+    let map, markerLayer, routeLayer;
+    function initMap() {
+      if (typeof L === "undefined") {
+        document.getElementById("tripMap").innerHTML =
+          '<div style="display:grid;place-items:center;height:100%;color:var(--text-muted);padding:20px;text-align:center;">地圖圖資需要網路連線載入（OpenStreetMap）。</div>';
+        return;
+      }
+      map = L.map("tripMap").setView([35.69, 139.77], 11);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 18,
+        attribution: "© OpenStreetMap"
+      }).addTo(map);
+      markerLayer = L.layerGroup().addTo(map);
+      routeLayer = L.layerGroup().addTo(map);
+      renderMapFilter("all");
+    }
+
+    function getColorByType(type) {
+      if (type === "home") return "#e85d4a";
+      if (type === "airport") return "#059669";
+      if (type === "trip") return "#7c3aed";
+      return "#2563eb";
+    }
+
+    window.renderMapFilter = function (filterKey) {
+      document.querySelectorAll("#mapFilters .map-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.day === filterKey);
+      });
+      if (!map) return;
+
+      markerLayer.clearLayers();
+      routeLayer.clearLayers();
+
+      const filtered = filterKey === "all"
+        ? PLACES
+        : PLACES.filter((p) => p.days.includes(filterKey));
+
+      const latlngs = [];
+      filtered.forEach((p, idx) => {
+        const color = getColorByType(p.type);
+        const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+        const icon = L.divIcon({
+          className: "custom-pin",
+          html: `<div style="background:${color};color:#fff;font-weight:800;font-size:11px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.35);">${filterKey === "all" || filterKey === "tokyo" ? "•" : idx + 1}</div>`,
+          iconSize: [26, 26],
+          iconAnchor: [13, 13]
+        });
+
+        const marker = L.marker([p.lat, p.lng], { icon }).addTo(markerLayer);
+        marker.bindPopup(`
+          <div style="font-family:'Noto Sans TC',sans-serif;min-width:170px;">
+            <strong style="font-size:14px;">${p.name}</strong>
+            <p style="margin:4px 0 8px;font-size:12px;color:#555;">${p.desc}</p>
+            <a href="${gmapsUrl}" target="_blank" rel="noopener" style="display:inline-block;background:#2563eb;color:#fff;text-decoration:none;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;">📍 開啟 Google 地圖</a>
+          </div>
+        `);
+        latlngs.push([p.lat, p.lng]);
+      });
+
+      if (filterKey !== "all" && filterKey !== "tokyo" && latlngs.length > 1) {
+        L.polyline(latlngs, { color: "#e85d4a", weight: 3, dashArray: "6, 8", opacity: 0.85 }).addTo(routeLayer);
+      }
+
+      if (latlngs.length > 0) {
+        map.fitBounds(L.latLngBounds(latlngs), { padding: [36, 36], maxZoom: 13 });
+      }
+    };
+
+    window.focusMapDay = function (dayId) {
+      renderMapFilter(dayId);
+      document.getElementById("map-section").scrollIntoView({ behavior: "smooth" });
+    };
+
+    document.querySelectorAll("#mapFilters .map-btn").forEach((btn) => {
+      btn.addEventListener("click", () => renderMapFilter(btn.dataset.day));
+    });
+
+    // Theme Toggle
+    const THEME_KEY = "japan-trip-2027-theme-v2";
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if (savedTheme === "dark" || savedTheme === "light") root.setAttribute("data-theme", savedTheme);
+
+    function syncTheme() {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      themeBtn.textContent = isDark ? "☀️ 淺色" : "🌙 深色";
+    }
+    syncTheme();
+    themeBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem(THEME_KEY, next);
+      syncTheme();
+    });
+
+    // Interactive Checklist
+    const TODO_KEY = "japan-trip-2027-todos";
+    const checkboxes = Array.from(document.querySelectorAll('#todoList input[type="checkbox"]'));
+    const progressEl = document.getElementById("todoProgress");
+    const defaults = {};
+    checkboxes.forEach((cb) => { defaults[cb.dataset.id] = cb.checked; });
+
+    function updateTodoUI() {
+      let done = 0;
+      checkboxes.forEach((cb) => {
+        const li = cb.closest("li");
+        if (cb.checked) { done++; li.classList.add("is-done"); }
+        else li.classList.remove("is-done");
+      });
+      progressEl.textContent = `${done} / ${checkboxes.length} 已完成`;
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(TODO_KEY) || "null");
+      if (saved && typeof saved === "object") {
+        checkboxes.forEach((cb) => {
+          if (cb.dataset.id in saved) cb.checked = Boolean(saved[cb.dataset.id]);
+        });
+      }
+    } catch (_) {}
+    updateTodoUI();
+
+    checkboxes.forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const state = {};
+        checkboxes.forEach((c) => { state[c.dataset.id] = c.checked; });
+        localStorage.setItem(TODO_KEY, JSON.stringify(state));
+        updateTodoUI();
+      });
+    });
+
+    document.getElementById("resetTodo").addEventListener("click", () => {
+      localStorage.removeItem(TODO_KEY);
+      checkboxes.forEach((cb) => { cb.checked = Boolean(defaults[cb.dataset.id]); });
+      updateTodoUI();
+    });
+
+    initMap();
+  </script>
+</body>
+</html>
