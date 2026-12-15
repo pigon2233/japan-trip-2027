@@ -499,52 +499,102 @@
     /* A4 Booklet Print Layout */
     @page {
       size: A4 portrait;
-      margin: 12mm 13mm;
+      margin: 10mm 12mm;
     }
 
     @media print {
+      :root, [data-theme="dark"] {
+        --bg: #ffffff !important;
+        --paper: #ffffff !important;
+        --bg-soft: #f7f3eb !important;
+        --border: #e3d9c8 !important;
+        --border-strong: #c8b89f !important;
+        --ink: #2b2623 !important;
+        --ink-muted: #5c534b !important;
+        --navy: #1f3a52 !important;
+        --coral: #d95d4c !important;
+        --coral-soft: #fdf0ed !important;
+        --amber: #c2781a !important;
+        --amber-soft: #fef6e6 !important;
+        --mint: #2b7a5e !important;
+        --mint-soft: #edf7f2 !important;
+        --sky: #2f6ea8 !important;
+        --sky-soft: #eef5fc !important;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
       body {
         background: #ffffff !important;
-        color: #1f1f1f !important;
-        font-size: 10.5pt;
-        line-height: 1.55;
+        color: #2b2623 !important;
+        font-size: 9.5pt !important;
+        line-height: 1.48 !important;
       }
       .topbar, .map-filters, #tripMap, .no-print {
         display: none !important;
       }
       .print-map-note {
         display: block !important;
+        margin-bottom: 10px !important;
       }
       .booklet {
-        max-width: 100%;
-        margin: 0;
-        padding: 0;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
       .sheet {
         background: #ffffff !important;
         border: none !important;
         box-shadow: none !important;
         border-radius: 0 !important;
-        padding: 4mm 0 8mm !important;
+        padding: 0 !important;
         margin-bottom: 0 !important;
         page-break-after: always;
       }
       .sheet:last-child {
         page-break-after: auto;
       }
+      .cover-grid {
+        grid-template-columns: 1.3fr 0.7fr !important;
+        gap: 14px !important;
+        margin-bottom: 10px !important;
+      }
+      h1.book-title { font-size: 18pt !important; }
+      .info-ribbon { padding: 7px 10px !important; font-size: 8.8pt !important; margin-bottom: 10px !important; }
+      .intro-prose { font-size: 9.2pt !important; margin-bottom: 10px !important; }
+      .photo-frame { padding: 14px 12px !important; margin: 10px 0 !important; }
+      .toc-list li { padding: 3.5px 0 !important; font-size: 9pt !important; }
+      #squad {
+        page-break-before: always;
+      }
+      .squad-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+      }
+      .member-card { padding: 8px 10px !important; }
+      .chapter-head { padding-bottom: 8px !important; margin-bottom: 12px !important; }
+      .chapter-title { font-size: 13pt !important; }
+      .chapter-sticker { width: 78px !important; height: 58px !important; }
+      .timeline-chips {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 6px !important;
+      }
+      .t-chip { padding: 6px 8px !important; font-size: 8.2pt !important; }
+      .checklist {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6px !important;
+      }
+      .checklist li label { padding: 5px 8px !important; font-size: 8.5pt !important; }
       .photo-frame, .wish-box, .journal-box, .member-card, .day-entry, table {
         break-inside: avoid;
       }
       th {
         background: #1f3a52 !important;
         color: #ffffff !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
       }
-      .day-pill, .tag, .info-ribbon, .wish-box, .member-role {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
+      th, td { padding: 5px 7px !important; font-size: 8.5pt !important; }
+      .write-line { height: 18px !important; }
     }
   </style>
 </head>

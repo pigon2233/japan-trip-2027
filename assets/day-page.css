@@ -270,10 +270,133 @@ h1 {
   .hero-day { grid-template-columns: 1fr; }
 }
 
-@page { size: A4 portrait; margin: 12mm 13mm; }
+@page {
+  size: A4 portrait;
+  margin: 10mm 12mm;
+}
+
 @media print {
-  body { background: #fff !important; color: #111 !important; font-size: 10pt; }
-  .topbar, #dayMap, .map-sec, .day-nav-bottom { display: none !important; }
-  .page-wrap { max-width: 100%; margin: 0; padding: 0; }
-  .sheet { border: none !important; box-shadow: none !important; padding: 0 !important; }
+  :root, [data-theme="dark"] {
+    --bg: #ffffff !important;
+    --paper: #ffffff !important;
+    --bg-soft: #f7f3eb !important;
+    --border: #e3d9c8 !important;
+    --border-strong: #c8b89f !important;
+    --ink: #2b2623 !important;
+    --ink-muted: #5c534b !important;
+    --navy: #1f3a52 !important;
+    --coral: #d95d4c !important;
+    --coral-soft: #fdf0ed !important;
+    --amber: #c2781a !important;
+    --amber-soft: #fef6e6 !important;
+    --sky: #2f6ea8 !important;
+    --sky-soft: #eef5fc !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #2b2623 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.45 !important;
+  }
+  .topbar, #dayMap, .map-sec, .day-nav-bottom, .rec-link {
+    display: none !important;
+  }
+  .page-wrap {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .sheet {
+    background: #ffffff !important;
+    border: 1.5px solid #d6cbb8 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    padding: 14px 18px !important;
+  }
+  .hero-day {
+    grid-template-columns: 1.35fr 0.65fr !important;
+    gap: 14px !important;
+    padding-bottom: 10px !important;
+    margin-bottom: 10px !important;
+  }
+  .day-badge {
+    font-size: 9pt !important;
+    padding: 2px 9px !important;
+    margin-bottom: 5px !important;
+  }
+  h1 {
+    font-size: 16pt !important;
+    margin-bottom: 4px !important;
+  }
+  .hero-summary {
+    font-size: 9.5pt !important;
+  }
+  .hero-art {
+    max-height: 120px !important;
+    border-radius: 10px !important;
+  }
+  .hero-art svg {
+    max-height: 120px !important;
+  }
+  .alert-box {
+    padding: 7px 10px !important;
+    margin-bottom: 10px !important;
+    font-size: 8.8pt !important;
+  }
+  .sec-title {
+    font-size: 10.5pt !important;
+    margin: 10px 0 6px !important;
+  }
+  .schedule-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 7px !important;
+  }
+  .sched-card {
+    padding: 7px 9px !important;
+    border: 1px solid #e3d9c8 !important;
+    border-radius: 8px !important;
+  }
+  .sched-time { font-size: 8pt !important; }
+  .sched-title { font-size: 9pt !important; }
+  .sched-note { font-size: 8pt !important; }
+  .cards-2col {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  .rec-card {
+    padding: 8px 10px !important;
+    border-radius: 9px !important;
+    gap: 3px !important;
+  }
+  .rec-name { font-size: 9.5pt !important; }
+  .rec-why { font-size: 8.5pt !important; }
+  .media-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  .media-card {
+    padding: 6px 10px !important;
+    border-radius: 9px !important;
+  }
+  .media-icon { font-size: 15px !important; }
+  .media-title { font-size: 8.5pt !important; }
+  .media-sub { font-size: 7.5pt !important; }
+  .photo-frame {
+    margin-top: 10px !important;
+    padding: 16px 12px !important;
+    border-radius: 10px !important;
+    min-height: 68px !important;
+  }
+  .journal-box {
+    margin-top: 10px !important;
+    padding: 8px 12px 10px !important;
+    border-radius: 10px !important;
+  }
+  .write-line {
+    height: 18px !important;
+  }
 }
